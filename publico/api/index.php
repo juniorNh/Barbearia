@@ -18,6 +18,10 @@ try {
         // Contas.
         'registar' => ControladorConta::registar(),
 
+        // Configuração inicial do administrador.
+        'admin_setup_estado' => ControladorSetupAdmin::estado(),
+        'admin_setup' => ControladorSetupAdmin::criar(),
+
         // Utilizadores.
         'utilizadores' =>
             $leitura

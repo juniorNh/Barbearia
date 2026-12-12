@@ -1,4 +1,4 @@
-// Simulação de navegador (jsdom) das páginas reais, com cookies de sessão.
+  // Simulação de navegador (jsdom) das páginas reais, com cookies de sessão.
 const { JSDOM, CookieJar, ResourceLoader, VirtualConsole } = require('jsdom');
 const base = 'http://127.0.0.1:8099';
 const jar = new CookieJar();

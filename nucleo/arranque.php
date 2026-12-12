@@ -46,7 +46,8 @@ foreach ([
     'ControladorFila',
     'ControladorAgendamento',
     'ControladorPagamento',
-    'ControladorFinanca'
+    'ControladorFinanca',
+    'ControladorSetupAdmin',
 ] as $f) {
     require __DIR__ . "/../controladores/$f.php";
 }
