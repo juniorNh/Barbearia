@@ -3,34 +3,141 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Financeiro | Djuzzy Barber</title>
+
+  <title>Financeiro | Junior Nails</title>
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=UnifrakturCook:wght@700&display=swap">
-  <link rel="stylesheet" href="../css/estilo.css?v=7">
+  <link rel="stylesheet" href="../css/estilo.css?v=8">
+
+  <link rel="stylesheet" href="../css/financeiro.css?v=1">
+
   <script src="../js/api.js?v=7" defer></script>
   <script src="../js/interface.js?v=7" defer></script>
-  <script src="../js/graficos.js?v=7" defer></script>
+  <script src="../js/graficos.js?v=8" defer></script>
   <script src="../js/financeiro.js?v=7" defer></script>
   <script src="../js/financas.js?v=7" defer></script>
 </head>
+
 <body>
+
 <header class="topo" id="topo"></header>
+
 <nav class="submenu" id="submenu" aria-label="Financeiro"></nav>
-<main class="miolo">
+
+<main class="miolo financeiro">
+
   <div id="aviso"></div>
+
   <div id="conteudo">
-    <h1>Financeiro</h1>
-    <div class="metricas">
-      <div class="metrica"><span>Receitas hoje</span><strong id="c-hoje">-</strong></div>
-      <div class="metrica"><span>Receitas esta semana</span><strong id="c-semana">-</strong></div>
-      <div class="metrica"><span>Receitas este mês</span><strong id="c-mes">-</strong></div>
-      <div class="metrica"><span>Despesas este mês</span><strong id="c-despesas-mes">-</strong></div>
-      <div class="metrica"><span>Lucro este mês</span><strong id="c-lucro-mes">-</strong></div>
-      <div class="metrica"><span>Saldo total (receitas - despesas)</span><strong id="c-saldo">-</strong></div>
-      <div class="metrica"><span>Por receber</span><strong id="c-por-receber">-</strong><span id="c-n-por-receber"></span></div>
-    </div>
-    <div class="caixa"><h2>Últimos 30 dias</h2><div class="grafico" id="grafico-dias"></div></div>
-    <div class="caixa"><h2>Últimos 12 meses</h2><div class="grafico" id="grafico-meses"></div></div>
+
+    <section class="financeiro-cabecalho">
+      <div>
+        <span class="financeiro-etiqueta">JUNIOR NAILS · ADMINISTRAÇÃO</span>
+        <h1>Painel Financeiro</h1>
+        <p>Acompanhe as receitas, despesas e o desempenho financeiro do salão.</p>
+      </div>
+
+      <div class="financeiro-decoracao">✦</div>
+    </section>
+
+    <section class="financeiro-resumo">
+
+      <div class="financeiro-titulo">
+        <h2>Resumo financeiro</h2>
+        <p>Visão geral dos movimentos financeiros.</p>
+      </div>
+
+      <div class="metricas">
+
+        <div class="metrica financeira-receita">
+          <span class="metrica-icone">↗</span>
+          <span class="metrica-label">Receitas hoje</span>
+          <strong id="c-hoje">-</strong>
+          <small>Entradas de hoje</small>
+        </div>
+
+        <div class="metrica financeira-semana">
+          <span class="metrica-icone">▦</span>
+          <span class="metrica-label">Receitas esta semana</span>
+          <strong id="c-semana">-</strong>
+          <small>Movimento semanal</small>
+        </div>
+
+        <div class="metrica financeira-mes">
+          <span class="metrica-icone">▣</span>
+          <span class="metrica-label">Receitas este mês</span>
+          <strong id="c-mes">-</strong>
+          <small>Entradas mensais</small>
+        </div>
+
+        <div class="metrica financeira-despesa">
+          <span class="metrica-icone">↘</span>
+          <span class="metrica-label">Despesas este mês</span>
+          <strong id="c-despesas-mes">-</strong>
+          <small>Custos do salão</small>
+        </div>
+
+        <div class="metrica financeira-lucro">
+          <span class="metrica-icone">✧</span>
+          <span class="metrica-label">Lucro este mês</span>
+          <strong id="c-lucro-mes">-</strong>
+          <small>Resultado mensal</small>
+        </div>
+
+        <div class="metrica financeira-saldo">
+          <span class="metrica-icone">◆</span>
+          <span class="metrica-label">Saldo total</span>
+          <strong id="c-saldo">-</strong>
+          <small>Receitas menos despesas</small>
+        </div>
+
+        <div class="metrica financeira-pendente">
+          <span class="metrica-icone">◷</span>
+          <span class="metrica-label">Por receber</span>
+          <strong id="c-por-receber">-</strong>
+          <small id="c-n-por-receber"></small>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="financeiro-graficos">
+
+      <div class="financeiro-titulo">
+        <h2>Desempenho financeiro</h2>
+        <p>Acompanhe a evolução das receitas ao longo do tempo.</p>
+      </div>
+
+      <div class="caixa financeiro-grafico">
+        <div class="grafico-cabecalho">
+          <div>
+            <span class="grafico-etiqueta">ANÁLISE DIÁRIA</span>
+            <h2>Últimos 30 dias</h2>
+          </div>
+          <span class="grafico-simbolo">📈</span>
+        </div>
+
+        <div class="grafico" id="grafico-dias"></div>
+      </div>
+
+      <div class="caixa financeiro-grafico">
+        <div class="grafico-cabecalho">
+          <div>
+            <span class="grafico-etiqueta">ANÁLISE MENSAL</span>
+            <h2>Últimos 12 meses</h2>
+          </div>
+          <span class="grafico-simbolo">📊</span>
+        </div>
+
+        <div class="grafico" id="grafico-meses"></div>
+      </div>
+
+    </section>
+
   </div>
+
 </main>
+
 </body>
 </html>

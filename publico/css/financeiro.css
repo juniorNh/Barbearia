@@ -1,0 +1,320 @@
+/* =====================================================
+   JUNIOR NAILS — PAINEL FINANCEIRO
+   Estilo exclusivo da página financeira
+===================================================== */
+
+.financeiro {
+  max-width: 1280px;
+}
+
+/* Cabeçalho */
+
+.financeiro-cabecalho {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 175px;
+  padding: 35px 42px;
+  margin-bottom: 35px;
+  background: linear-gradient(120deg, #ffe0ec, #fff1f6 65%, #ffe7f0);
+  border: 1px solid #f4bfd3;
+  border-radius: 24px;
+  box-shadow: 0 12px 30px rgba(164, 40, 91, .08);
+}
+
+.financeiro-etiqueta,
+.grafico-etiqueta {
+  color: #bd1458;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.financeiro-cabecalho h1 {
+  margin: 10px 0;
+  color: #9f104b;
+  font-size: clamp(30px, 4vw, 42px);
+}
+
+.financeiro-cabecalho p {
+  margin: 0;
+  color: #795064;
+  font-size: 14px;
+}
+
+.financeiro-decoracao {
+  color: rgba(212, 20, 104, .17);
+  font-size: 125px;
+  line-height: 1;
+}
+
+/* Títulos das secções */
+
+.financeiro-titulo {
+  margin: 0 0 20px;
+}
+
+.financeiro-titulo h2 {
+  margin-bottom: 4px;
+  color: #8f1749;
+  font-size: 25px;
+}
+
+.financeiro-titulo p {
+  margin: 0;
+  color: #806b77;
+  font-size: 13px;
+}
+
+/* Cartões */
+
+.financeiro .metricas {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0 0 38px;
+}
+
+.financeiro .metrica {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 165px;
+  padding: 23px;
+  background: #fff;
+  border: 1px solid #f1d7e2;
+  border-radius: 19px;
+  box-shadow: 0 7px 22px rgba(120, 30, 69, .055);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.financeiro .metrica:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 13px 28px rgba(120, 30, 69, .11);
+}
+
+.financeiro .metrica::after {
+  width: 100px;
+  height: 100px;
+  right: -35px;
+  bottom: -45px;
+  opacity: .65;
+}
+
+.metrica-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 37px;
+  height: 37px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.financeiro .metrica-label {
+  color: #806b77;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.financeiro .metrica strong {
+  display: block;
+  margin: 8px 0 5px;
+  font-size: clamp(21px, 2.2vw, 27px);
+  font-weight: 850;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.financeiro .metrica small {
+  color: #a18d97;
+  font-size: 11px;
+}
+
+/* Cores individuais */
+
+.financeira-receita {
+  border-top: 4px solid #ed2674 !important;
+}
+
+.financeira-receita strong {
+  color: #d41468;
+}
+
+.financeira-receita .metrica-icone {
+  color: #d41468;
+  background: #ffe3ee;
+}
+
+.financeira-semana {
+  border-top: 4px solid #a855f7 !important;
+}
+
+.financeira-semana strong {
+  color: #923bc4;
+}
+
+.financeira-semana .metrica-icone {
+  color: #923bc4;
+  background: #f3e5ff;
+}
+
+.financeira-mes {
+  border-top: 4px solid #ec4899 !important;
+}
+
+.financeira-mes strong {
+  color: #c02678;
+}
+
+.financeira-mes .metrica-icone {
+  color: #c02678;
+  background: #fce7f3;
+}
+
+.financeira-despesa {
+  border-top: 4px solid #ef6b75 !important;
+}
+
+.financeira-despesa strong {
+  color: #c83255;
+}
+
+.financeira-despesa .metrica-icone {
+  color: #c83255;
+  background: #fff0f1;
+}
+
+.financeira-lucro {
+  border-top: 4px solid #22a06b !important;
+}
+
+.financeira-lucro strong {
+  color: #21845b;
+}
+
+.financeira-lucro .metrica-icone {
+  color: #21845b;
+  background: #e5f7ed;
+}
+
+.financeira-saldo {
+  border-top: 4px solid #d414a0 !important;
+}
+
+.financeira-saldo strong {
+  color: #b31383;
+}
+
+.financeira-saldo .metrica-icone {
+  color: #b31383;
+  background: #fce7f6;
+}
+
+.financeira-pendente {
+  border-top: 4px solid #e5a52b !important;
+}
+
+.financeira-pendente strong {
+  color: #a66b0b;
+}
+
+.financeira-pendente .metrica-icone {
+  color: #a66b0b;
+  background: #fff5dc;
+}
+
+/* Gráficos */
+
+.financeiro-graficos {
+  margin-top: 35px;
+}
+
+.financeiro-grafico {
+  margin-top: 20px;
+  padding: 27px;
+  background: #fff;
+  border: 1px solid #f0d2df;
+  border-radius: 21px;
+  box-shadow: 0 8px 25px rgba(120, 30, 69, .06);
+}
+
+.grafico-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.grafico-cabecalho h2 {
+  margin: 7px 0 0;
+  color: #8f1749;
+  font-size: 22px;
+}
+
+.grafico-simbolo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  color: #c02678;
+  background: #fff0f5;
+  border-radius: 14px;
+  font-size: 21px;
+}
+
+.financeiro-grafico .grafico {
+  margin-top: 20px;
+  padding: 12px 0 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Responsividade */
+
+@media (max-width: 850px) {
+  .financeiro .metricas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .financeiro-cabecalho {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 520px) {
+  .financeiro .metricas {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .financeiro .metrica {
+    min-height: 145px;
+  }
+
+  .financeiro-cabecalho {
+    min-height: 145px;
+    padding: 25px 20px;
+  }
+
+  .financeiro-decoracao {
+    font-size: 65px;
+  }
+
+  .financeiro-cabecalho h1 {
+    font-size: 29px;
+  }
+
+  .financeiro-grafico {
+    padding: 20px 15px;
+  }
+
+  .grafico-cabecalho h2 {
+    font-size: 19px;
+  }
+}

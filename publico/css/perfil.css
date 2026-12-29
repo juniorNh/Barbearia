@@ -1,189 +1,102 @@
-/* Página de perfil */
+/* JUNIOR NAILS — estilos específicos da página de perfil */
 
-.perfil-pagina {
-    max-width: 1050px;
-    padding-top: 35px;
-}
-
-.perfil-titulo {
-    margin-bottom: 25px;
-}
-
+.perfil-pagina { max-width: 1050px; padding-top: 35px; }
+.perfil-titulo { margin-bottom: 25px; }
 .subtitulo {
-    color: var(--verde);
-    font-size: 11px;
-    letter-spacing: 2px;
-    font-weight: bold;
+  color: var(--rosa-escuro);
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  font-weight: 800;
 }
-
-.perfil-titulo h1 {
-    font-size: 30px;
-    margin: 8px 0;
-}
-
-.perfil-titulo p {
-    margin: 0;
-}
-
-/* Cartão principal */
+.perfil-titulo h1 { font-size: 31px; margin: 8px 0; }
+.perfil-titulo p { margin: 0; }
 
 .perfil-cartao {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    padding: 30px;
-    background: var(--carvao);
-    border: 1px solid var(--linha);
-    border-left: 4px solid var(--verde);
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 30px;
+  color: var(--texto);
+  background: linear-gradient(120deg, #ffe0ec, #fff4f8 68%, #fff0df);
+  border: 1px solid var(--linha);
+  border-left: 5px solid var(--rosa);
+  border-radius: 20px;
+  box-shadow: var(--sombra);
 }
-
 .perfil-avatar {
-    width: 105px;
-    height: 105px;
-    min-width: 105px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--verde);
-    color: var(--preto);
-    font-size: 40px;
-    font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 105px;
+  height: 105px;
+  min-width: 105px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--rosa), var(--magenta));
+  border: 4px solid rgba(255,255,255,.8);
+  border-radius: 50%;
+  box-shadow: 0 7px 20px rgba(189,20,88,.2);
+  font-size: 40px;
+  font-weight: 800;
 }
-
-.perfil-identificacao h2 {
-    font-size: 23px;
-    margin: 8px 0;
-}
-
-.perfil-identificacao p {
-    margin: 5px 0 12px;
-}
-
+.perfil-identificacao h2 { margin: 8px 0; color: var(--rosa-escuro); font-size: 24px; }
+.perfil-identificacao p { margin: 5px 0 12px; }
 .perfil-etiqueta {
-    display: inline-block;
-    padding: 5px 12px;
-    border: 1px solid var(--verde);
-    color: var(--verde);
-    font-size: 11px;
-    text-transform: uppercase;
+  display: inline-block;
+  padding: 5px 13px;
+  color: var(--rosa-escuro);
+  background: #fff;
+  border: 1px solid #e99ab9;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
 }
-
-/* Secções */
-
 .perfil-seccao {
-    margin-top: 25px;
-    padding: 25px;
-    background: var(--carvao);
-    border: 1px solid var(--linha);
+  margin-top: 25px;
+  padding: 25px;
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 18px;
+  box-shadow: var(--sombra);
 }
-
 .seccao-cabecalho {
-    margin-bottom: 22px;
-    border-bottom: 1px solid var(--linha);
-    padding-bottom: 15px;
+  margin-bottom: 22px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--linha);
 }
-
-.seccao-cabecalho h2 {
-    font-size: 19px;
-    margin: 5px 0 0;
-}
-
-/* Dados pessoais */
-
-.perfil-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-}
-
+.seccao-cabecalho h2 { margin: 5px 0 0; font-size: 20px; color: var(--rosa-escuro); }
+.perfil-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 15px; }
 .campo-perfil {
-    padding: 17px;
-    background: var(--preto);
-    border: 1px solid var(--linha);
-    min-width: 0;
+  min-width: 0;
+  padding: 17px;
+  background: #fff7fa;
+  border: 1px solid #f3d6e2;
+  border-radius: 13px;
 }
-
-.campo-perfil span {
-    display: block;
-    color: var(--cinza);
-    font-size: 12px;
-    margin-bottom: 8px;
-}
-
-.campo-perfil strong {
-    display: block;
-    overflow-wrap: anywhere;
-    font-size: 14px;
-}
-
-/* Segurança */
-
+.campo-perfil span { display: block; margin-bottom: 8px; color: var(--cinza); font-size: 12px; }
+.campo-perfil strong { display: block; overflow-wrap: anywhere; color: var(--texto); font-size: 14px; }
 .seguranca-cartao {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 17px;
-    margin-top: 12px;
-    background: var(--preto);
-    border: 1px solid var(--linha);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px;
+  margin-top: 12px;
+  background: #fff7fa;
+  border: 1px solid #f3d6e2;
+  border-radius: 13px;
 }
+.seguranca-cartao h3 { margin: 0 0 6px; font-size: 14px; }
+.seguranca-cartao p { margin: 0; font-size: 12px; }
+.seguranca-estado { color: var(--verde); font-size: 11px; font-weight: 800; white-space: nowrap; }
+.perfil-formulario { margin-top: 20px; }
+.perfil-rodape { padding: 25px 0; text-align: center; font-size: 12px; }
 
-.seguranca-cartao h3 {
-    font-size: 14px;
-    margin: 0 0 6px;
-}
-
-.seguranca-cartao p {
-    font-size: 12px;
-    margin: 0;
-}
-
-.seguranca-estado {
-    color: var(--verde);
-    font-size: 11px;
-    white-space: nowrap;
-}
-
-/* Rodapé */
-
-.perfil-rodape {
-    text-align: center;
-    padding: 25px 0;
-    font-size: 12px;
-}
-
-/* Responsividade */
-
-@media(max-width: 600px) {
-
-    .perfil-cartao {
-        flex-direction: column;
-        text-align: center;
-        padding: 25px 15px;
-    }
-
-    .perfil-avatar {
-        width: 90px;
-        height: 90px;
-        min-width: 90px;
-    }
-
-    .perfil-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .perfil-seccao {
-        padding: 17px;
-    }
-
-    .seguranca-cartao {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .perfil-titulo h1 {
-        font-size: 25px;
-    }
+@media (max-width: 600px) {
+  .perfil-cartao { flex-direction: column; padding: 25px 15px; text-align: center; }
+  .perfil-avatar { width: 90px; height: 90px; min-width: 90px; }
+  .perfil-grid { grid-template-columns: 1fr; }
+  .perfil-seccao { padding: 17px; }
+  .seguranca-cartao { align-items: flex-start; flex-direction: column; }
+  .perfil-titulo h1 { font-size: 25px; }
 }

@@ -182,7 +182,7 @@ const Interface = {
     const logo = this.el('a', {
       class: 'logo',
       href: RAIZ + 'index.html',
-      texto: 'Djuzzy Barber'
+      texto: 'Junior Nails'
     });
 
     document.getElementById('topo').replaceChildren(logo, nav);
@@ -208,7 +208,7 @@ const Interface = {
       this.el('a', {
         class: 'logo',
         href: RAIZ + 'index.html',
-        texto: 'Djuzzy Barber'
+        texto: 'Junior Nails'
       }),
 
       this.el('p', {
@@ -253,7 +253,7 @@ const Interface = {
     inferior.append(
 
       this.el('p', {
-        texto: `© ${new Date().getFullYear()} Djuzzy Barber. Todos os direitos reservados.`
+        texto: `© ${new Date().getFullYear()} Junior Nails. Todos os direitos reservados.`
       }),
 
       this.el('span', {

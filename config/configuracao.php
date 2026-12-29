@@ -12,7 +12,7 @@ return [
 
     ],
 
-    'nome_barbearia' => 'Djuzzy Barber',
+    'nome_barbearia' => 'Junior Nails',
     'mostrar_erros'  => true,
     'max_tentativas' => 5,
     'janela_minutos' => 15,

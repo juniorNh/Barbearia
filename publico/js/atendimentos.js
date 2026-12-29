@@ -42,13 +42,12 @@
       selBarbeiro.replaceChildren(...barbeiros.map(b => opcao(b.id, `${b.nome} (${b.na_fila} na fila)`)));
       if ([...selBarbeiro.options].some(o => o.value === barbeiroEscolhido)) selBarbeiro.value = barbeiroEscolhido;
     } else {
-      selBarbeiro.replaceChildren(opcao(eu.id, eu.nome)); // o Funcionário regista sempre na sua fila
+      selBarbeiro.replaceChildren(opcao(eu.id, eu.nome));
       selBarbeiro.disabled = true;
     }
     mostrarPreco();
   }
 
-  // O preço aparece sozinho ao escolher o serviço. Não é um campo editável.
   function mostrarPreco() {
     const s = servicos.find(x => String(x.id) === selServico.value);
     precoServico.textContent = s ? Interface.formatarPreco(s.preco) : '-';
@@ -64,48 +63,84 @@
     ev.preventDefault();
     const s = servicos.find(x => String(x.id) === selServico.value);
     const nomeCliente = selCliente.selectedOptions[0]?.textContent || '';
-    if (!selCliente.value || !s) { Interface.aviso('Escolha o cliente e o serviço.'); return; }
+    if (!selCliente.value || !s) {
+      Interface.aviso('Escolha o cliente e o serviço.');
+      return;
+    }
+
     const barbeiro = selBarbeiro.selectedOptions[0]?.textContent || '';
-    if (!window.confirm(`Registar o atendimento?\n\nCliente: ${nomeCliente}\nServiço: ${s.nome}\nPreço: ${Interface.formatarPreco(s.preco)}\nBarbeiro: ${barbeiro}`)) return;
-    const corpo = { cliente_id: Number(selCliente.value), servico_id: Number(selServico.value) };
+
+    if (!window.confirm(`Registar o atendimento?\n\nCliente: ${nomeCliente}\nServiço: ${s.nome}\nPreço: ${Interface.formatarPreco(s.preco)}\nProfissional: ${barbeiro}`)) return;
+
+    const corpo = {
+      cliente_id: Number(selCliente.value),
+      servico_id: Number(selServico.value)
+    };
+
     if (ehAdmin) corpo.funcionario_id = Number(selBarbeiro.value);
+
     try {
       await Api.pedir('atendimentos', 'POST', corpo);
       Interface.aviso('Atendimento registado. O cliente entrou na fila.', 'sucesso');
       await Promise.all([carregarFila(), carregarHistorico(), carregarListas()]);
-    } catch (erro) { Interface.aviso(erro.message); }
+    } catch (erro) {
+      Interface.aviso(erro.message);
+    }
   });
 
   // ---------- Fila de hoje ----------
   async function carregarFila() {
     const { fila } = await Api.pedir('fila');
+
     if (fila.length === 0) {
-      corpoFila.replaceChildren(Interface.el('tr', {}, Interface.el('td', { colspan: '7', class: 'cinza', texto: 'Ninguém na fila neste momento.' })));
+      corpoFila.replaceChildren(Interface.el('tr', {}, Interface.el('td', {
+        colspan: '7',
+        class: 'cinza',
+        texto: 'Ninguém na fila neste momento.'
+      })));
       return;
     }
+
     corpoFila.replaceChildren(...fila.map(linhaFila));
   }
 
   function botao(texto, id, acao, pergunta) {
     const b = Interface.el('button', { class: 'sec pequeno', type: 'button', texto });
+
     b.addEventListener('click', async () => {
       if (pergunta && !window.confirm(pergunta)) return;
+
       try {
         await Api.pedir('atendimentos_estado', 'POST', { id: Number(id), acao });
         await Promise.all([carregarFila(), carregarHistorico(), carregarListas()]);
-      } catch (erro) { Interface.aviso(erro.message); await carregarFila(); }
+      } catch (erro) {
+        Interface.aviso(erro.message);
+        await carregarFila();
+      }
     });
+
     return b;
   }
 
   function linhaFila(a) {
     const acoes = Interface.el('td');
+
     if (a.estado === 'em_espera') acoes.append(botao('Iniciar', a.id, 'iniciar'), ' ');
     if (a.estado === 'em_atendimento') acoes.append(botao('Concluir', a.id, 'concluir', `Concluir o atendimento de ${a.cliente}? Passa a contar como receita.`), ' ');
+
     acoes.append(botao('Cancelar', a.id, 'cancelar', `Cancelar o atendimento de ${a.cliente}?`));
+
     const vez = a.estado === 'em_atendimento' ? 'Agora' : `${Number(a.a_frente) + 1}.º`;
-    const celulas = [a.funcionario, vez, a.cliente, a.servico, Interface.formatarPreco(a.preco_cobrado), Interface.rotuloEstado(a.estado)]
-      .map(t => Interface.el('td', { texto: t }));
+
+    const celulas = [
+      a.funcionario,
+      vez,
+      a.cliente,
+      a.servico,
+      Interface.formatarPreco(a.preco_cobrado),
+      Interface.rotuloEstado(a.estado)
+    ].map(t => Interface.el('td', { texto: t }));
+
     return Interface.el('tr', { class: `estado-${a.estado}` }, ...celulas, acoes);
   }
 
@@ -113,30 +148,61 @@
   async function carregarHistorico() {
     const parametros = new URLSearchParams({ estado: filtroEstado.value, pagina });
     const dados = await Api.pedir(`atendimentos&${parametros}`);
+
     if (dados.atendimentos.length === 0 && dados.total > 0 && pagina > 1) {
       pagina = Math.max(1, Math.ceil(dados.total / dados.por_pagina));
       return carregarHistorico();
     }
+
     if (dados.atendimentos.length === 0) {
-      corpoHistorico.replaceChildren(Interface.el('tr', {}, Interface.el('td', { colspan: '6', class: 'cinza', texto: 'Sem atendimentos.' })));
+      corpoHistorico.replaceChildren(Interface.el('tr', {}, Interface.el('td', {
+        colspan: '6',
+        class: 'cinza',
+        texto: 'Sem atendimentos.'
+      })));
     } else {
-      corpoHistorico.replaceChildren(...dados.atendimentos.map(a => Interface.el('tr', { class: `estado-${a.estado}` },
-        ...[Interface.formatarDataHora(a.data_hora), a.cliente, a.servico, a.funcionario, Interface.formatarPreco(a.preco_cobrado), Interface.rotuloEstado(a.estado)]
-          .map(t => Interface.el('td', { texto: t })))));
+      corpoHistorico.replaceChildren(...dados.atendimentos.map(a =>
+        Interface.el('tr', { class: `estado-${a.estado}` },
+          ...[
+            Interface.formatarDataHora(a.data_hora),
+            a.cliente,
+            a.servico,
+            a.funcionario,
+            Interface.formatarPreco(a.preco_cobrado),
+            Interface.rotuloEstado(a.estado)
+          ].map(t => Interface.el('td', { texto: t }))
+        )
+      ));
     }
+
     const inicio = dados.total === 0 ? 0 : (pagina - 1) * dados.por_pagina + 1;
     const fim = Math.min(pagina * dados.por_pagina, dados.total);
-    resumo.textContent = dados.total === 0 ? '0 atendimentos' : `A mostrar ${inicio} a ${fim} de ${dados.total}`;
+
+    resumo.textContent = dados.total === 0
+      ? '0 atendimentos'
+      : `A mostrar ${inicio} a ${fim} de ${dados.total}`;
+
     anterior.disabled = pagina <= 1;
     seguinte.disabled = fim >= dados.total;
   }
 
-  filtroEstado.addEventListener('change', () => { pagina = 1; carregarHistorico().catch(e => Interface.aviso(e.message)); });
-  anterior.addEventListener('click', async () => { pagina -= 1; await carregarHistorico(); });
-  seguinte.addEventListener('click', async () => { pagina += 1; await carregarHistorico(); });
+  filtroEstado.addEventListener('change', () => {
+    pagina = 1;
+    carregarHistorico().catch(e => Interface.aviso(e.message));
+  });
+
+  anterior.addEventListener('click', async () => {
+    pagina -= 1;
+    await carregarHistorico();
+  });
+
+  seguinte.addEventListener('click', async () => {
+    pagina += 1;
+    await carregarHistorico();
+  });
 
   await carregarListas();
   await Promise.all([carregarClientes(), carregarFila(), carregarHistorico()]);
-  // A fila muda quando os clientes entram: atualiza sozinha.
+
   setInterval(() => carregarFila().catch(() => {}), 15000);
 })();

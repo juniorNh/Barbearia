@@ -3,42 +3,144 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Relatórios | Djuzzy Barber</title>
+  <title>Relatórios | Junior Nails</title>
+
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=UnifrakturCook:wght@700&display=swap">
-  <link rel="stylesheet" href="../css/estilo.css?v=7">
+
+  <link rel="stylesheet" href="../css/estilo.css?v=8">
+  <link rel="stylesheet" href="../css/financeiro.css?v=1">
+  <link rel="stylesheet" href="../css/relatorios.css?v=1">
+
   <script src="../js/api.js?v=7" defer></script>
   <script src="../js/interface.js?v=7" defer></script>
-  <script src="../js/graficos.js?v=7" defer></script>
+  <script src="../js/graficos.js?v=8" defer></script>
   <script src="../js/financeiro.js?v=7" defer></script>
   <script src="../js/relatorios.js?v=7" defer></script>
 </head>
+
 <body>
+
 <header class="topo" id="topo"></header>
-<nav class="submenu" id="submenu" aria-label="Financeiro"></nav>
-<main class="miolo">
+<nav class="submenu" id="submenu" aria-label="Relatórios"></nav>
+
+<main class="miolo relatorios">
+
   <div id="aviso"></div>
+
   <div id="conteudo">
-    <h1>Relatórios</h1>
-    <p class="cinza">Compare receitas, despesas e lucro (receitas menos despesas) por período.</p>
-    <form class="caixa filtros" id="filtros">
-      <div><label for="agrupar">Ver por</label>
-        <select id="agrupar"><option value="dia">Dia</option><option value="semana">Semana</option><option value="mes">Mês</option></select></div>
-      <div><label for="de">De</label><input id="de" type="date"></div>
-      <div><label for="ate">Até</label><input id="ate" type="date"></div>
-      <div><button type="submit">Atualizar</button></div>
-    </form>
-    <div class="metricas">
-      <div class="metrica"><span>Receitas</span><strong id="t-receitas">-</strong></div>
-      <div class="metrica"><span>Despesas</span><strong id="t-despesas">-</strong></div>
-      <div class="metrica"><span>Lucro</span><strong id="t-lucro">-</strong></div>
-    </div>
-    <div class="caixa"><div class="grafico" id="grafico"></div></div>
-    <div class="caixa">
-      <div class="tabela"><table>
-        <thead><tr><th>Período</th><th class="valor">Receitas</th><th class="valor">Despesas</th><th class="valor">Lucro</th></tr></thead>
-        <tbody id="lista"></tbody></table></div>
-    </div>
+
+    <section class="relatorios-cabecalho">
+      <div>
+        <span class="relatorios-etiqueta">JUNIOR NAILS · GESTÃO</span>
+        <h1>Relatórios financeiros</h1>
+        <p>Analise o desempenho financeiro do salão e acompanhe a evolução das receitas, despesas e lucros.</p>
+      </div>
+
+      <div class="relatorios-icone">📊</div>
+    </section>
+
+    <section class="relatorios-filtros">
+      <div class="relatorios-titulo">
+        <h2>Consultar desempenho</h2>
+        <p>Escolha o período que pretende analisar.</p>
+      </div>
+
+      <form class="caixa filtros" id="filtros">
+
+        <div>
+          <label for="agrupar">Agrupar resultados</label>
+          <select id="agrupar">
+            <option value="dia">Por dia</option>
+            <option value="semana">Por semana</option>
+            <option value="mes">Por mês</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="de">Data inicial</label>
+          <input id="de" type="date">
+        </div>
+
+        <div>
+          <label for="ate">Data final</label>
+          <input id="ate" type="date">
+        </div>
+
+        <div class="relatorios-botao">
+          <button type="submit">↻ Atualizar relatório</button>
+        </div>
+
+      </form>
+    </section>
+
+    <section class="relatorios-indicadores">
+
+      <div class="relatorio-card receitas">
+        <div class="relatorio-card-topo">
+          <span>Receitas totais</span>
+          <span class="relatorio-card-icone">↗</span>
+        </div>
+        <strong id="t-receitas">-</strong>
+        <small>Entradas financeiras no período</small>
+      </div>
+
+      <div class="relatorio-card despesas">
+        <div class="relatorio-card-topo">
+          <span>Despesas totais</span>
+          <span class="relatorio-card-icone">↘</span>
+        </div>
+        <strong id="t-despesas">-</strong>
+        <small>Saídas financeiras no período</small>
+      </div>
+
+      <div class="relatorio-card lucro">
+        <div class="relatorio-card-topo">
+          <span>Lucro total</span>
+          <span class="relatorio-card-icone">✦</span>
+        </div>
+        <strong id="t-lucro">-</strong>
+        <small>Receitas menos despesas</small>
+      </div>
+
+    </section>
+
+    <section class="relatorios-grafico caixa">
+
+      <div class="relatorios-titulo">
+        <h2>Comparação financeira</h2>
+        <p>Visualização das receitas e despesas ao longo do período.</p>
+      </div>
+
+      <div class="grafico" id="grafico"></div>
+
+    </section>
+
+    <section class="relatorios-tabela caixa">
+
+      <div class="relatorios-titulo">
+        <h2>Detalhamento por período</h2>
+        <p>Consulte os valores registados em cada intervalo.</p>
+      </div>
+
+      <div class="tabela">
+        <table>
+          <thead>
+            <tr>
+              <th>Período</th>
+              <th class="valor">Receitas</th>
+              <th class="valor">Despesas</th>
+              <th class="valor">Lucro</th>
+            </tr>
+          </thead>
+
+          <tbody id="lista"></tbody>
+        </table>
+      </div>
+
+    </section>
+
   </div>
 </main>
+
 </body>
 </html>
