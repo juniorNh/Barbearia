@@ -9,6 +9,9 @@ try {
     $leitura = Pedido::ehLeitura();
 
     match ($_GET['r'] ?? '') {
+        // PAINEL ADMINISTRATIVO.
+'painel_dados' =>
+    ControladorPainel::dados(),
 
         // Sessão.
         'sessao' => ControladorSessao::sessao(),

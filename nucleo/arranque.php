@@ -29,6 +29,7 @@ foreach ([
     'Pagamento',
     'Despesa',
     'Financas',
+    'Painel',
     'TentativaAcesso'
 ] as $f) {
     require __DIR__ . "/../modelos/$f.php";
@@ -47,6 +48,7 @@ foreach ([
     'ControladorAgendamento',
     'ControladorPagamento',
     'ControladorFinanca',
+    'ControladorPainel',
     'ControladorSetupAdmin',
 ] as $f) {
     require __DIR__ . "/../controladores/$f.php";

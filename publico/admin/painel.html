@@ -3,24 +3,254 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Painel | Junior Nails</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=UnifrakturCook:wght@700&display=swap">
-  <link rel="stylesheet" href="../css/estilo.css?v=7">
-  <script src="../js/api.js?v=7" defer></script>
-  <script src="../js/interface.js?v=7" defer></script>
-  <script src="../js/painel.js?v=7" defer></script>
+
+  <title>Painel Administrativo | Junior Nails</title>
+
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=UnifrakturCook:wght@700&display=swap">
+
+  <link rel="stylesheet" href="../css/estilo.css?v=8">
+  <link rel="stylesheet" href="../css/painel.css?v=1">
+
+  <script src="../js/api.js?v=8" defer></script>
+  <script src="../js/interface.js?v=8" defer></script>
+  <script src="../js/painel.js?v=1" defer></script>
 </head>
+
 <body>
+
 <header class="topo" id="topo"></header>
-<main class="miolo">
+
+<main class="miolo painel">
+
   <div id="aviso"></div>
-  <div id="conteudo">
-    <h1>Painel</h1>
-    <div class="caixa">
-      <p>Sessão iniciada como <strong id="nome"></strong> (<span id="perfil"></span>).</p>
-      <p class="cinza">Os indicadores e os restantes módulos serão ligados nas etapas seguintes.</p>
+
+  <section class="painel-cabecalho">
+    <div>
+      <span class="painel-etiqueta">GESTÃO DO SALÃO</span>
+      <h1>Painel administrativo</h1>
+      <p id="saudacao">Bem-vindo ao Junior Nails.</p>
     </div>
-  </div>
+
+    <div class="painel-data">
+      <span>Hoje</span>
+      <strong id="data-atual">--</strong>
+      <small id="hora-atual">--:--</small>
+    </div>
+  </section>
+
+  <section class="painel-seccao">
+    <div class="painel-titulo">
+      <div>
+        <h2>Resumo do salão</h2>
+        <p>Indicadores gerais de funcionamento.</p>
+      </div>
+      <button type="button" class="botao-atualizar" id="btn-atualizar">
+        ↻ Atualizar
+      </button>
+    </div>
+
+    <div class="painel-cartoes">
+
+      <article class="indicador">
+        <span class="indicador-icone">♙</span>
+        <span class="indicador-label">Clientes registados</span>
+        <strong id="total-clientes">—</strong>
+        <small>Total de clientes</small>
+      </article>
+
+      <article class="indicador">
+        <span class="indicador-icone">▣</span>
+        <span class="indicador-label">Marcações de hoje</span>
+        <strong id="marcacoes-hoje">—</strong>
+        <small>Agenda do dia</small>
+      </article>
+
+      <article class="indicador">
+        <span class="indicador-icone">✓</span>
+        <span class="indicador-label">Atendimentos hoje</span>
+        <strong id="atendimentos-hoje">—</strong>
+        <small>Serviços realizados</small>
+      </article>
+
+      <article class="indicador">
+        <span class="indicador-icone">◷</span>
+        <span class="indicador-label">Na fila</span>
+        <strong id="fila-atual">—</strong>
+        <small>Aguardando atendimento</small>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="painel-seccao painel-financeiro" id="area-financeira">
+
+    <div class="painel-titulo">
+      <div>
+        <h2>Resumo financeiro</h2>
+        <p>Movimentos financeiros do salão.</p>
+      </div>
+      <a href="financas.html" class="painel-link">Ver finanças →</a>
+    </div>
+
+    <div class="painel-cartoes">
+
+      <article class="indicador financeiro">
+        <span class="indicador-label">Receitas de hoje</span>
+        <strong id="receitas-hoje">—</strong>
+        <small>Pagamentos recebidos</small>
+      </article>
+
+      <article class="indicador financeiro">
+        <span class="indicador-label">Receitas do mês</span>
+        <strong id="receitas-mes">—</strong>
+        <small>Total recebido</small>
+      </article>
+
+      <article class="indicador financeiro">
+        <span class="indicador-label">Despesas do mês</span>
+        <strong id="despesas-mes">—</strong>
+        <small>Despesas registadas</small>
+      </article>
+
+      <article class="indicador financeiro">
+        <span class="indicador-label">Resultado do mês</span>
+        <strong id="lucro-mes">—</strong>
+        <small>Receitas menos despesas</small>
+      </article>
+
+    </div>
+
+    <div class="painel-alerta-financeiro">
+      <span>Pagamentos por receber</span>
+      <strong id="por-receber">—</strong>
+    </div>
+
+  </section>
+
+  <section class="painel-seccao">
+    <div class="painel-titulo">
+      <div>
+        <h2>Movimento dos últimos sete dias</h2>
+        <p>Quantidade de atendimentos realizados por dia.</p>
+      </div>
+    </div>
+
+    <div class="painel-grafico">
+      <div id="grafico-atendimentos" class="grafico-barras">
+        <p class="cinza">A carregar gráfico...</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="painel-duas-colunas">
+
+    <article class="painel-seccao">
+      <div class="painel-titulo">
+        <div>
+          <h2>Estado das marcações</h2>
+          <p>Resumo da agenda de hoje.</p>
+        </div>
+      </div>
+
+      <div class="painel-estados">
+        <div>
+          <span class="estado-ponto pendente"></span>
+          Pendentes
+          <strong id="marcacoes-pendentes">—</strong>
+        </div>
+
+        <div>
+          <span class="estado-ponto confirmado"></span>
+          Confirmadas
+          <strong id="marcacoes-confirmadas">—</strong>
+        </div>
+
+        <div>
+          <span class="estado-ponto concluido"></span>
+          Concluídas
+          <strong id="marcacoes-concluidas">—</strong>
+        </div>
+
+        <div>
+          <span class="estado-ponto cancelado"></span>
+          Canceladas
+          <strong id="marcacoes-canceladas">—</strong>
+        </div>
+      </div>
+    </article>
+
+    <article class="painel-seccao">
+      <div class="painel-titulo">
+        <div>
+          <h2>Alertas</h2>
+          <p>Informações que merecem atenção.</p>
+        </div>
+      </div>
+
+      <div id="painel-alertas" class="painel-alertas">
+        <p class="cinza">A carregar informações...</p>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="painel-seccao">
+    <div class="painel-titulo">
+      <div>
+        <h2>Marcações recentes</h2>
+        <p>Últimas marcações registadas no sistema.</p>
+      </div>
+
+      <a href="agendamentos.html" class="painel-link">
+        Ver todas →
+      </a>
+    </div>
+
+    <div class="tabela-responsiva">
+      <table class="tabela-painel">
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Serviço</th>
+            <th>Data e hora</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+
+        <tbody id="tabela-marcacoes">
+          <tr>
+            <td colspan="4">A carregar marcações...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="painel-seccao">
+    <div class="painel-titulo">
+      <div>
+        <h2>Acesso rápido</h2>
+        <p>Atalhos para as principais operações.</p>
+      </div>
+    </div>
+
+    <div class="painel-acoes">
+      <a href="clientes.html">+ Clientes</a>
+      <a href="agendamentos.html">+ Marcações</a>
+      <a href="atendimentos.html">Atendimentos</a>
+      <a href="pagamentos.html">Pagamentos</a>
+      <a href="despesas.html">Despesas</a>
+      <a href="financas.html">Finanças</a>
+    </div>
+  </section>
+
+  <footer class="painel-rodape">
+    Junior Nails · Painel de gestão
+    <span id="ultima-atualizacao"></span>
+  </footer>
+
 </main>
+
 </body>
 </html>
